@@ -4,7 +4,7 @@ domain-mcp supports two modes:
 
 | Mode | When | Endpoint |
 |------|------|----------|
-| **stdio** (default locally) | Local clients, `uv run domain-mcp` | process stdin/stdout |
+| **stdio** (default locally) | Local clients, `domain-mcp` binary | process stdin/stdout |
 | **streamable-http** | Hosted / Docker / Coolify | `https://…/mcp` |
 
 ## Hosted instance
@@ -82,43 +82,28 @@ claude mcp add --transport http domain-mcp https://domain.mcp.danielgtmn.com/mcp
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MCP_TRANSPORT` | `stdio` | `stdio` \| `streamable-http` \| `sse` |
+| `MCP_TRANSPORT` | `stdio` | `stdio` \| `streamable-http` (also `http`) \| `sse` (stream at `/sse`) |
 | `MCP_HOST` / `HOST` | `127.0.0.1` | Bind address (`0.0.0.0` in Docker) |
 | `MCP_PORT` / `PORT` | `8000` | HTTP port |
 | `MCP_PATH` | `/mcp` | Streamable HTTP path |
 | `MCP_PUBLIC_HOST` | `domain.mcp.danielgtmn.com` | Public hostname (Host allowlist + website URL). `domain-mcp.gietmanic.com` stays allowed as a legacy alias. |
 | `MCP_STATELESS_HTTP` | `true` | Stateless HTTP (proxy-friendly) |
-| `DOMAIN_MCP_API_KEY` | _(empty)_ | If set, require `Authorization: Bearer …` or `X-API-Key` |
+| `DOMAIN_MCP_API_KEY` / `MCP_API_KEY` | _(empty)_ | If set, require `Authorization: Bearer …` or `X-API-Key` |
 | `MCP_ALLOWED_HOSTS` | _(derived)_ | Extra comma-separated Host values |
 | `MCP_ALLOWED_ORIGINS` | _(derived)_ | Extra comma-separated Origin values |
+| `MCP_DISABLE_DNS_REBINDING_PROTECTION` | `false` | Turn the Host/Origin checks off (not recommended) |
 
 Docker image defaults to `MCP_TRANSPORT=streamable-http` and `MCP_HOST=0.0.0.0`.
 
 ## Local stdio
 
-```json
-{
-  "mcpServers": {
-    "domain-mcp": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/absolute/path/to/domain-mcp",
-        "run",
-        "domain-mcp"
-      ]
-    }
-  }
-}
-```
-
-Or the venv binary:
+Build the binary (`make build`, or `go install github.com/danielgtmn/domain-mcp/cmd/domain-mcp@latest`) and point the client at it:
 
 ```json
 {
   "mcpServers": {
     "domain-mcp": {
-      "command": "/absolute/path/to/domain-mcp/.venv/bin/domain-mcp"
+      "command": "/absolute/path/to/domain-mcp"
     }
   }
 }

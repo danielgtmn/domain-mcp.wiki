@@ -26,7 +26,7 @@ Not for the default RDAP/WHOIS path.
 
 ## How is the wiki updated?
 
-Edit Markdown under [`docs/`](https://github.com/danielgtmn/domain-mcp/tree/main/docs) in git. The **Publish Wiki** workflow copies those files into the GitHub Wiki on push to `main`.
+Edit Markdown under [`wiki/`](https://github.com/danielgtmn/domain-mcp/tree/main/wiki) in git. The **Wiki** workflow copies those files into the GitHub Wiki on push to `main`.
 
 ## How are Docker versions chosen?
 

@@ -8,13 +8,13 @@ It uses **RDAP** first (structured JSON from registries) and falls back to **WHO
 
 Open [https://domain.mcp.danielgtmn.com/](https://domain.mcp.danielgtmn.com/) in a browser for the landing page (lookup + copy the MCP URL). JSON stays at `/info`.
 
-> Documentation in this wiki is generated from the [`docs/`](https://github.com/danielgtmn/domain-mcp/tree/main/docs) folder in the repository. Prefer pull requests there over editing the wiki UI.
+> Documentation in this wiki is generated from the [`wiki/`](https://github.com/danielgtmn/domain-mcp/tree/main/wiki) folder in the repository. Prefer pull requests there over editing the wiki UI.
 
 ## Quick links
 
 | Page | Description |
 |------|-------------|
-| [Installation](Installation) | Install from source, Docker, or run with `uv` |
+| [Installation](Installation) | Install from source, Docker, or as a Go package |
 | [Configuration](Configuration) | MCP client configs (Claude, Cursor, Docker) |
 | [Tools](Tools) | MCP tools, parameters, and response fields |
 | [Supported TLDs](Supported-TLDs) | Full table of **1,200+** RDAP TLDs + WHOIS notes |

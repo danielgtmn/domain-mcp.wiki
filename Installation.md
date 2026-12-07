@@ -3,7 +3,7 @@
 Two ways to use domain-mcp:
 
 1. **Hosted remote MCP** (no install) — [https://domain.mcp.danielgtmn.com/mcp](https://domain.mcp.danielgtmn.com/mcp)
-2. **Local / self-hosted** — source, Docker, or your own deploy
+2. **Local / self-hosted** — Go, Docker, or your own deploy
 
 For full client-by-client remote setup (Cursor, Claude Desktop, VS Code, Windsurf, …), see the [README § Install remote MCP](https://github.com/danielgtmn/domain-mcp#install-remote-mcp-hosted) or [Configuration](Configuration).
 
@@ -48,23 +48,23 @@ claude mcp add --transport http domain-mcp https://domain.mcp.danielgtmn.com/mcp
 
 ## Requirements (local)
 
-- Python **3.11+** (source install)
-- Network access to public RDAP and WHOIS servers
-- Optional: [Docker](https://docs.docker.com/) / [uv](https://docs.astral.sh/uv/) / Node 18+ (for `mcp-remote`)
+- [Go](https://go.dev/dl/) (the version in `go.mod`) to build from source, or Docker
+- Network access to public RDAP (HTTPS) and WHOIS (TCP port 43) servers
+- Optional: Node 18+ (for `mcp-remote`)
 
 ## From source
 
 ```bash
 git clone https://github.com/danielgtmn/domain-mcp.git
 cd domain-mcp
-uv sync
-uv run domain-mcp
+make build          # bin/domain-mcp
+./bin/domain-mcp    # stdio; MCP_TRANSPORT=streamable-http for HTTP
 ```
 
-With pip:
+Or install the binary into your Go bin directory:
 
 ```bash
-pip install -e .
+go install github.com/danielgtmn/domain-mcp/cmd/domain-mcp@latest
 domain-mcp
 ```
 
@@ -94,13 +94,23 @@ Hosted:
 curl -sS https://domain.mcp.danielgtmn.com/health
 ```
 
-Local library:
+Local server (HTTP):
 
 ```bash
-uv run python -c "
-from domain_mcp.checker import DomainChecker
-print(DomainChecker().check('example.com').to_dict())
-"
+MCP_TRANSPORT=streamable-http ./bin/domain-mcp &
+curl -sS 'http://localhost:8000/api/check?domain=example.com'
 ```
 
-You should see `status: registered` for `example.com`.
+You should see `"status":"registered"` for `example.com`.
+
+## As a Go package
+
+The checks are an importable package, usable without the MCP server:
+
+```go
+import "github.com/danielgtmn/domain-mcp/check"
+
+c := check.New(check.Config{})
+r := c.Check(ctx, "example.com", check.Options{})
+fmt.Println(r.Status) // registered
+```

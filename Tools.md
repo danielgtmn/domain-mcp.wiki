@@ -52,7 +52,7 @@ Returns TLDs listed in the [IANA RDAP DNS bootstrap](https://data.iana.org/rdap/
 ```json
 {
   "count": 1199,
-  "source": "IANA RDAP bootstrap (dns.json) + whoisit overrides",
+  "source": "IANA RDAP bootstrap (dns.json) + built-in overrides",
   "whois_fallback": true,
   "tlds": ["aaa", "aarp", "com", "de", "..."]
 }

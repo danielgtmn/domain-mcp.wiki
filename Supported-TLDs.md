@@ -1,29 +1,29 @@
 # Supported TLDs
 
-Complete list of TLDs with a known **RDAP** endpoint used by domain-mcp.
+Every TLD with a known **RDAP** service that domain-mcp asks first.
 
-> **Generated:** 2026-07-20 13:16 UTC  
+> **Generated:** 2026-12-07 06:50 UTC  
 > **IANA source:** [https://data.iana.org/rdap/dns.json](https://data.iana.org/rdap/dns.json)  
 > **Bootstrap meta:** RDAP bootstrap file for Domain Name System registrations (`1.0`)  
-> **Total rows:** **1218**  
-> **of which override-only:** 19  · **override replaces IANA URL:** 0
+> **Total rows:** **1219**  
+> **of which override-only:** 16  · **override replaces IANA URL:** 1
 
 Regenerate this page:
 
 ```bash
-uv run python scripts/generate_supported_tlds.py
+make tlds
 ```
 
 ## How support works
 
 | Layer | Coverage | Notes |
 |-------|----------|--------|
-| **RDAP (this table)** | All rows below | Preferred path — structured JSON |
-| **whoisit overrides** | Marked `override` / `override*` | Community endpoints (e.g. `.de`) |
+| **RDAP (this table)** | All rows below | Preferred path — structured answers |
+| **Built-in additions** | Marked `override` / `override*` | Services IANA does not list (e.g. `.de`) |
 | **WHOIS fallback** | Most other TLDs | Via IANA `whois:` referral — **not listed** (thousands of names, text formats vary) |
 
-- `override` = TLD only present via whoisit override (not in IANA bootstrap).
-- `override*` = IANA had an endpoint; whoisit override **replaces** the URL.
+- `override` = TLD only known through the built-in additions (not in the IANA list).
+- `override*` = IANA lists a service; the built-in one **replaces** it.
 - A TLD **missing** here may still work via WHOIS (`method: whois` in results).
 
 ## Availability disclaimer
@@ -34,17 +34,17 @@ uv run python scripts/generate_supported_tlds.py
 
 | Prefix | Count |
 |--------|------:|
-| `xn--` | 94 |
+| `xn--` | 96 |
 | `a` | 81 |
 | `b` | 74 |
 | `c` | 106 |
 | `d` | 48 |
 | `e` | 26 |
 | `f` | 60 |
-| `g` | 54 |
-| `h` | 41 |
+| `g` | 55 |
+| `h` | 40 |
 | `i` | 35 |
-| `j` | 18 |
+| `j` | 17 |
 | `k` | 23 |
 | `l` | 55 |
 | `m` | 63 |
@@ -57,14 +57,14 @@ uv run python scripts/generate_supported_tlds.py
 | `t` | 62 |
 | `u` | 11 |
 | `v` | 30 |
-| `w` | 33 |
-| `x` | 6 |
+| `w` | 34 |
+| `x` | 5 |
 | `y` | 12 |
 | `z` | 7 |
 
 ## Full RDAP TLD table
 
-All **1218** labels, sorted alphabetically (ASCII / punycode as published).
+All **1219** labels, sorted alphabetically (ASCII / punycode as published).
 
 | TLD | RDAP base URL | Source |
 |-----|---------------|--------|
@@ -176,7 +176,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.best` | `https://rdap.centralnic.com/best/` | IANA |
 | `.bestbuy` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.bet` | `https://rdap.identitydigital.services/rdap/` | IANA |
-| `.bh` | `https://rdap.centralnic.com/bh/` | override |
+| `.bh` | `https://rdap.centralnic.com/bh/` | override* |
 | `.bharti` | `https://rdap.nic.bharti/` | IANA |
 | `.bible` | `https://rdap.nic.bible/` | IANA |
 | `.bid` | `https://rdap.nic.bid/` | IANA |
@@ -479,6 +479,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.gent` | `https://rdap.centralnic.com/gent/` | IANA |
 | `.genting` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.george` | `https://rdap.nic.george/` | IANA |
+| `.gf` | `https://rdap.nic.gf/` | IANA |
 | `.ggee` | `https://rdap.gmoregistry.net/rdap/` | IANA |
 | `.gift` | `https://rdap.registry.gift/rdap/` | IANA |
 | `.gifts` | `https://rdap.identitydigital.services/rdap/` | IANA |
@@ -527,7 +528,6 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.health` | `https://rdap.nic.health/` | IANA |
 | `.healthcare` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.help` | `https://rdap.centralnic.com/help/` | IANA |
-| `.helsinki` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.here` | `https://pubapi.registry.google/rdap/` | IANA |
 | `.hermes` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.hiphop` | `https://rdap.registry.hiphop/rdap/` | IANA |
@@ -610,14 +610,12 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.jpmorgan` | `https://rdap.nic.jpmorgan/` | IANA |
 | `.jprs` | `https://rdap.nic.jprs/rdap/` | IANA |
 | `.juegos` | `https://rdap.identitydigital.services/rdap/` | IANA |
-| `.juniper` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kaufen` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kddi` | `https://rdap.gmoregistry.net/rdap/` | IANA |
 | `.ke` | `https://rdap.kenic.or.ke/` | IANA |
 | `.kerryhotels` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kerryproperties` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kfh` | `https://rdap.registry.kfh/rdap/` | IANA |
-| `.kg` | `http://rdap.cctld.kg/` | IANA |
 | `.kia` | `https://rdap.gmoregistry.net/rdap/` | IANA |
 | `.kids` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kim` | `https://rdap.identitydigital.services/rdap/` | IANA |
@@ -629,6 +627,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.kosher` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.kpmg` | `https://rdap.nic.kpmg/` | IANA |
 | `.kpn` | `https://rdap.centralnic.com/kpn/` | IANA |
+| `.kr` | `https://rdap.nic.or.kr/` | IANA |
 | `.krd` | `https://rdap.nic.krd/` | IANA |
 | `.kred` | `https://rdap.centralnic.com/kred/` | IANA |
 | `.kuokgroup` | `https://rdap.identitydigital.services/rdap/` | IANA |
@@ -716,7 +715,6 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.menu` | `https://rdap.nic.menu/` | IANA |
 | `.merck` | `https://rdap-merck.dns.business/rdap/` | IANA |
 | `.merckmsd` | `https://rdap.nic.merckmsd/` | IANA |
-| `.mg` | `http://rdap.nic.mg/` | IANA |
 | `.miami` | `https://rdap.nic.miami/` | IANA |
 | `.microsoft` | `https://rdap.nominet.uk/microsoft/` | IANA |
 | `.mini` | `https://rdap.centralnic.com/mini/` | IANA |
@@ -744,6 +742,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.motorcycles` | `https://rdap.centralnic.com/motorcycles/` | IANA |
 | `.mov` | `https://pubapi.registry.google/rdap/` | IANA |
 | `.movie` | `https://rdap.identitydigital.services/rdap/` | IANA |
+| `.mq` | `https://rdap.nic.mq/` | IANA |
 | `.ms` | `https://rdap.nic.ms/` | IANA |
 | `.msd` | `https://rdap.nic.msd/` | IANA |
 | `.mtn` | `https://rdap.nominet.uk/mtn/` | IANA |
@@ -857,7 +856,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.politie` | `https://rdap.nic.politie/` | IANA |
 | `.porn` | `https://rdap.nic.porn/` | IANA |
 | `.post` | `https://rdap.identitydigital.services/rdap/` | IANA |
-| `.pr` | `https://rdap.identitydigital.services/rdap/` | override |
+| `.pr` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.praxi` | `https://rdap.nic.praxi/` | IANA |
 | `.press` | `https://rdap.radix.host/rdap/` | IANA |
 | `.prime` | `https://rdap.nominet.uk/prime/` | IANA |
@@ -879,7 +878,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.quebec` | `https://rdap.nic.quebec/` | IANA |
 | `.quest` | `https://rdap.centralnic.com/quest/` | IANA |
 | `.racing` | `https://rdap.nic.racing/` | IANA |
-| `.radio` | `https://rdap.nic.radio/` | IANA |
+| `.radio` | `https://rdap.centralnic.com/radio/` | IANA |
 | `.re` | `https://rdap.nic.re/` | IANA |
 | `.read` | `https://rdap.nominet.uk/read/` | IANA |
 | `.realestate` | `https://rdap.nominet.uk/realestate/` | IANA |
@@ -939,7 +938,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.saxo` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.sbi` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.sbs` | `https://rdap.centralnic.com/sbs/` | IANA |
-| `.sc` | `https://rdap.identitydigital.services/rdap/` | override |
+| `.sc` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.scb` | `https://rdap.nic.scb/` | IANA |
 | `.schaeffler` | `https://rdap.nic.schaeffler/` | IANA |
 | `.schmidt` | `https://rdap.nic.schmidt/` | IANA |
@@ -1143,6 +1142,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.watches` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.weather` | `https://rdap.nic.weather/` | IANA |
 | `.weatherchannel` | `https://rdap.nic.weatherchannel/` | IANA |
+| `.web` | `https://tld-rdap.verisign.com/web/v1/` | IANA |
 | `.webcam` | `https://rdap.nic.webcam/` | IANA |
 | `.weber` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.website` | `https://rdap.radix.host/rdap/` | IANA |
@@ -1169,7 +1169,6 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.wtf` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.xbox` | `https://rdap.nominet.uk/xbox/` | IANA |
 | `.xerox` | `https://rdap.nic.xerox/` | IANA |
-| `.xihuan` | `https://rdap.teleinfo.cn/` | IANA |
 | `.xin` | `https://rdap.identitydigital.services/rdap/` | IANA |
 | `.xn--11b4c3d` | `https://tld-rdap.verisign.com/xn--11b4c3d/v1/` | IANA |
 | `.xn--1ck2e1b` | `https://rdap.identitydigital.services/rdap/` | IANA |
@@ -1177,6 +1176,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.xn--30rr7y` | `https://rdap.zdnsgtld.com/xn--30rr7y/` | IANA |
 | `.xn--3bst00m` | `https://rdap.zdnsgtld.com/xn--3bst00m/` | IANA |
 | `.xn--3ds443g` | `https://rdap.teleinfo.cn/xn--3ds443g/` | IANA |
+| `.xn--3e0b707e` | `https://rdap.nic.or.kr/` | IANA |
 | `.xn--3pxu8k` | `https://tld-rdap.verisign.com/xn--3pxu8k/v1/` | IANA |
 | `.xn--42c2d9a` | `https://tld-rdap.verisign.com/xn--42c2d9a/v1/` | IANA |
 | `.xn--45q11c` | `https://rdap.zdnsgtld.com/XN--45Q11C/` | IANA |
@@ -1233,6 +1233,7 @@ All **1218** labels, sorted alphabetically (ASCII / punycode as published).
 | `.xn--mgba7c0bbn0a` | `https://rdap.nic.xn--mgba7c0bbn0a/` | IANA |
 | `.xn--mgbab2bd` | `https://rdap.nic.xn--mgbab2bd/` | IANA |
 | `.xn--mgbca7dzdo` | `https://rdap.nic.xn--mgbca7dzdo/` | IANA |
+| `.xn--mgbcpq6gpa1a` | `https://rdap.bhregistry.bh/rdap/` | IANA |
 | `.xn--mgbi4ecexp` | `https://rdap.nic.xn--mgbi4ecexp/` | IANA |
 | `.xn--mgbt3dhd` | `https://rdap.nominet.uk/xn--mgbt3dhd/` | IANA |
 | `.xn--mk1bu44c` | `https://tld-rdap.verisign.com/xn--mk1bu44c/v1/` | IANA |
